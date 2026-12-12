@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="p-4 bg-white rounded shadow-sm border-start border-primary border-4">
+            <h1 class="display-6 fw-bold text-dark">Welcome to Attendance Dashboard</h1>
+            <p class="text-muted mb-0">Manage student records, track daily attendance, and evaluate performance analytics easily.</p>
+        </div>
+    </div>
+</div>
+
+<!-- Metrics Cards -->
+<div class="row g-4 mb-4">
+    <div class="col-md-6">
+        <div class="card border-0 shadow-sm bg-primary text-white">
+            <div class="card-body d-flex justify-content-between align-items-center">
+                <div>
+                    <h6 class="card-title text-uppercase opacity-75">Total Students</h6>
+                    <h2 class="display-5 fw-bold mb-0">{{ total_students }}</h2>
+                </div>
+                <i class="fa-solid fa-user-group fa-2x opacity-50"></i>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card border-0 shadow-sm bg-success text-white">
+            <div class="card-body d-flex justify-content-between align-items-center">
+                <div>
+                    <h6 class="card-title text-uppercase opacity-75">Total Attendance Logs</h6>
+                    <h2 class="display-5 fw-bold mb-0">{{ total_records }}</h2>
+                </div>
+                <i class="fa-solid fa-clipboard-check fa-2x opacity-50"></i>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Chart Section -->
+<div class="row">
+    <div class="col-lg-6 mx-auto">
+        <div class="card border-0 shadow-sm p-3">
+            <h5 class="card-title text-center mb-3">Overall Attendance Analytics</h5>
+            <div style="position: relative; height:250px;">
+                <canvas id="attendanceChart"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Include Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    const ctx = document.getElementById('attendanceChart').getContext('2d');
+    const attendanceChart = new Chart(ctx, {
+        type: 'doughnut',
+        data: {
+            labels: ['Present', 'Absent'],
+            datasets: [{
+                data: [{{ present_count }}, {{ absent_count }}],
+                backgroundColor: ['#2ecc71', '#e74c3c'],
+                borderWidth: 1
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false
+        }
+    });
+</script>
+{% endblock %}

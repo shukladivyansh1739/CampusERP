@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card border-0 shadow-sm p-4">
+    <h3 class="fw-bold mb-3"><i class="fa-solid fa-triangle-exclamation text-warning me-2"></i>Smart Defaulter Risk Categorization</h3>
+    <p class="text-muted">Students are automatically categorized into Safe, Warning, and Critical Risk tiers based on attendance performance.</p>
+
+    <div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead class="table-dark">
+                <tr><th>Roll No</th><th>Name</th><th>Branch</th><th>Attendance %</th><th>Risk Tier</th><th>Action</th></tr>
+            </thead>
+            <tbody>
+                {% for s in students %}
+                <tr>
+                    <td class="fw-semibold">{{ s.roll_no }}</td>
+                    <td>{{ s.name }}</td>
+                    <td><span class="badge bg-secondary">{{ s.branch }}</span></td>
+                    <td><strong>{{ s.percentage }}%</strong> ({{ s.present }}/{{ s.total }})</td>
+                    <td><span class="badge bg-{{ s.badge }}">{{ s.tier }}</span></td>
+                    <td>
+                        {% if s.tier == 'Critical Risk' or s.tier == 'Warning' %}
+                        <a href="{{ url_for('send_warning_email', student_id=s.id) }}" class="btn btn-sm btn-outline-danger"><i class="fa-solid fa-paper-plane me-1"></i> Send Warning Email</a>
+                        {% else %}
+                        <span class="text-muted small">No action needed</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% else %}
+                <tr><td colspan="6" class="text-center text-muted py-4">No student records available.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

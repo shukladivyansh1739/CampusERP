@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row g-4">
+    <!-- Add Subject Form -->
+    <div class="col-lg-4">
+        <div class="card border-0 shadow-sm p-4">
+            <h4 class="mb-3 fw-bold"><i class="fa-solid fa-book-medical me-2 text-primary"></i>Add Subject</h4>
+            <form method="POST">
+                <div class="mb-3">
+                    <label class="form-label">Subject Name</label>
+                    <input type="text" class="form-control" name="name" placeholder="e.g. Data Structures" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Subject Code</label>
+                    <input type="text" class="form-control" name="code" placeholder="e.g. BCS301" required>
+                </div>
+                <button type="submit" class="btn btn-primary w-100"><i class="fa-solid fa-plus me-1"></i> Add Subject</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Subject List Table -->
+    <div class="col-lg-8">
+        <div class="card border-0 shadow-sm p-4">
+            <h4 class="fw-bold mb-3"><i class="fa-solid fa-book me-2 text-primary"></i>Subject Directory</h4>
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead class="table-dark">
+                        <tr><th>Subject Code</th><th>Subject Name</th></tr>
+                    </thead>
+                    <tbody>
+                        {% for sub in subjects %}
+                        <tr>
+                            <td class="fw-semibold"><span class="badge bg-secondary">{{ sub.code }}</span></td>
+                            <td>{{ sub.name }}</td>
+                        </tr>
+                        {% else %}
+                        <tr><td colspan="2" class="text-center text-muted py-4">No subjects found. Please add subjects.</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

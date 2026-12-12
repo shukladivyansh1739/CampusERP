@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row g-4">
+    <!-- Publish Notice Form -->
+    <div class="col-md-5">
+        <div class="card border-0 shadow-sm p-4">
+            <h4 class="fw-bold mb-3"><i class="fa-solid fa-bullhorn text-primary me-2"></i>Publish Notice</h4>
+            <form method="POST" enctype="multipart/form-data">
+                <div class="mb-3">
+                    <label class="form-label">Notice Title</label>
+                    <input type="text" class="form-control" name="title" placeholder="e.g. Mid-Term Examination Schedule" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Notice Content</label>
+                    <textarea class="form-control" name="content" rows="4" placeholder="Enter circular details here..." required></textarea>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Attach File (Optional - PDF, JPG, PNG)</label>
+                    <input type="file" class="form-control" name="file" accept=".pdf,.jpg,.jpeg,.png">
+                </div>
+                <button type="submit" class="btn btn-primary w-100"><i class="fa-solid fa-paper-plane me-1"></i> Broadcast Notice</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Active Notices List -->
+    <div class="col-md-7">
+        <div class="card border-0 shadow-sm p-4">
+            <h4 class="fw-bold mb-3"><i class="fa-solid fa-rectangle-list text-secondary me-2"></i>Published Notices</h4>
+            <div class="list-group">
+                {% for notice in notices %}
+                <div class="list-group-item list-group-item-action border-0 shadow-sm mb-3 rounded p-3">
+                    <div class="d-flex w-100 justify-content-between">
+                        <h5 class="mb-1 fw-bold text-primary">{{ notice.title }}</h5>
+                        <small class="text-muted">{{ notice.date }}</small>
+                    </div>
+                    <p class="mb-2 text-dark">{{ notice.content }}</p>
+                    {% if notice.file_path %}
+                    <div class="mb-2">
+                        <a href="{{ url_for('static', filename='uploads/' + notice.file_path) }}" target="_blank" class="btn btn-sm btn-outline-secondary">
+                            <i class="fa-solid fa-paperclip me-1"></i> View Attachment
+                        </a>
+                    </div>
+                    {% endif %}
+                    <form action="{{ url_for('delete_notice', notice_id=notice.id) }}" method="POST" class="text-end">
+                        <button type="submit" class="btn btn-sm btn-outline-danger"><i class="fa-solid fa-trash me-1"></i>Delete</button>
+                    </form>
+                </div>
+                {% else %}
+                <p class="text-muted text-center py-3">No notices published yet.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

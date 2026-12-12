@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card border-0 shadow-sm p-4 mb-4">
+    <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap">
+        <h4 class="fw-bold mb-0"><i class="fa-solid fa-clipboard-user me-2 text-primary"></i>Take Attendance</h4>
+        <button type="button" class="btn btn-outline-success btn-sm mt-2 mt-md-0" onclick="markAllPresent()">
+            <i class="fa-solid fa-check-double me-1"></i> Mark All Present
+        </button>
+    </div>
+
+    <form method="POST">
+        <div class="row mb-3">
+            <div class="col-md-4">
+                <label class="form-label fw-semibold">Select Date</label>
+                <input type="date" class="form-control" name="date" required>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label fw-semibold">Select Subject</label>
+                <select class="form-select" name="subject_id" required>
+                    <option value="" disabled selected>Choose Subject...</option>
+                    {% for sub in subjects %}
+                    <option value="{{ sub.id }}">{{ sub.name }} ({{ sub.code }})</option>
+                    {% endfor %}
+                </select>
+            </div>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-bordered align-middle">
+                <thead class="table-light">
+                    <tr><th>Roll No</th><th>Name</th><th>Branch</th><th>Status</th></tr>
+                </thead>
+                <tbody>
+                    {% for s in students %}
+                    <tr>
+                        <td class="fw-semibold">{{ s.roll_no }}</td>
+                        <td>{{ s.name }}</td>
+                        <td>{{ s.branch }}</td>
+                        <td>
+                            <select class="form-select status-select" name="status_{{ s.id }}">
+                                <option value="Present" selected>Present</option>
+                                <option value="Absent">Absent</option>
+                            </select>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr><td colspan="4" class="text-center text-muted py-4">No students available. Please add students first.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% if students and subjects %}
+        <button type="submit" class="btn btn-success"><i class="fa-solid fa-save me-1"></i> Save Attendance</button>
+        {% elif not subjects %}
+        <div class="text-danger small mt-2">Please add at least one subject in the Subjects tab before recording attendance.</div>
+        {% endif %}
+    </form>
+</div>
+
+<h4 class="fw-bold mb-3">Recent Attendance Logs</h4>
+<div class="card border-0 shadow-sm">
+    <div class="table-responsive">
+        <table class="table table-hover mb-0 align-middle">
+            <thead class="table-light">
+                <tr><th>Date</th><th>Subject</th><th>Roll No</th><th>Name</th><th>Status</th><th>Actions</th></tr>
+            </thead>
+            <tbody>
+                {% for r in records %}
+                <tr>
+                    <td>{{ r.date }}</td>
+                    <td><span class="badge bg-secondary">{{ r.subject_name }}</span></td>
+                    <td class="fw-semibold">{{ r.roll_no }}</td>
+                    <td>{{ r.name }}</td>
+                    <td>
+                        <span class="badge bg-{{ 'success' if r.status == 'Present' else 'danger' }}">
+                            {{ r.status }}
+                        </span>
+                    </td>
+                    <td>
+                        <a href="{{ url_for('edit_attendance', record_id=r.id) }}" class="btn btn-sm btn-outline-primary"><i class="fa-solid fa-pen"></i></a>
+                        <form action="{{ url_for('delete_attendance', record_id=r.id) }}" method="POST" style="display:inline;" onsubmit="return confirm('Delete this log?');">
+                            <button type="submit" class="btn btn-sm btn-outline-danger"><i class="fa-solid fa-trash"></i></button>
+                        </form>
+                    </td>
+                </tr>
+                {% else %}
+                <tr><td colspan="6" class="text-center text-muted py-4">No attendance logs found.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+function markAllPresent() {
+    const selects = document.querySelectorAll('.status-select');
+    selects.forEach(select => { select.value = 'Present'; });
+}
+</script>
+{% endblock %}

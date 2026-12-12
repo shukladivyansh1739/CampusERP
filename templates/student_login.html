@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center mt-5">
+    <div class="col-md-5">
+        <div class="card border-0 shadow-sm p-4">
+            <h3 class="fw-bold text-center mb-3"><i class="fa-solid fa-user-graduate text-success me-2"></i>Student Portal</h3>
+            <p class="text-muted text-center mb-4">Enter your registered Roll Number to view your attendance report.</p>
+            <form method="POST">
+                <div class="mb-3">
+                    <label class="form-label">Roll Number</label>
+                    <input type="text" class="form-control" name="roll_no" placeholder="e.g. 250056" required>
+                </div>
+                <button type="submit" class="btn btn-success w-100 mb-3"><i class="fa-solid fa-arrow-right-to-bracket me-1"></i> View Attendance</button>
+            </form>
+            <div class="text-center">
+                <a href="{{ url_for('login') }}" class="text-decoration-none text-muted small"><i class="fa-solid fa-arrow-left me-1"></i> Back to Admin Login</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,22 @@
+# Python & virtual environment
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+
+# PyInstaller build artifacts
+build/
+dist/
+*.spec
+
+# Local database & uploaded attachments
+*.db
+*.sqlite3
+static/uploads/*
+!static/uploads/.gitkeep
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/

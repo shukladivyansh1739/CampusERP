@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card border-0 shadow-sm p-4">
+            <h4 class="fw-bold mb-3"><i class="fa-solid fa-pen-to-square me-2 text-primary"></i>Edit Attendance Record</h4>
+            <p class="text-muted">Student: <strong>{{ record.name }}</strong> (Roll: {{ record.roll_no }})</p>
+            
+            <form method="POST">
+                <div class="mb-3">
+                    <label class="form-label">Date</label>
+                    <input type="date" class="form-control" name="date" value="{{ record.date }}" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Status</label>
+                    <select class="form-select" name="status">
+                        <option value="Present" {% if record.status == 'Present' %}selected{% endif %}>Present</option>
+                        <option value="Absent" {% if record.status == 'Absent' %}selected{% endif %}>Absent</option>
+                    </select>
+                </div>
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-success"><i class="fa-solid fa-save me-1"></i> Update Record</button>
+                    <a href="{{ url_for('take_attendance') }}" class="btn btn-secondary">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

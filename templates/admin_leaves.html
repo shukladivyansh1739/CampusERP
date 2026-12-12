@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card border-0 shadow-sm p-4">
+    <h3 class="fw-bold mb-3"><i class="fa-solid fa-envelope-open-text text-primary me-2"></i>Student Leave Applications</h3>
+    <p class="text-muted">Review student leave requests and manage approvals or rejections.</p>
+    
+    <div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead class="table-dark">
+                <tr><th>Roll No</th><th>Name</th><th>Branch</th><th>Dates</th><th>Reason</th><th>Status</th><th>Actions</th></tr>
+            </thead>
+            <tbody>
+                {% for req in requests %}
+                <tr>
+                    <td class="fw-semibold">{{ req.roll_no }}</td>
+                    <td>{{ req.name }}</td>
+                    <td><span class="badge bg-secondary">{{ req.branch }}</span></td>
+                    <td>{{ req.start_date }} to {{ req.end_date }}</td>
+                    <td>{{ req.reason }}</td>
+                    <td>
+                        <span class="badge bg-{{ 'success' if req.status == 'Approved' else ('danger' if req.status == 'Rejected' else 'warning text-dark') }}">
+                            {{ req.status }}
+                        </span>
+                    </td>
+                    <td>
+                        {% if req.status == 'Pending' %}
+                        <form method="POST" style="display:inline;">
+                            <input type="hidden" name="request_id" value="{{ req.id }}">
+                            <input type="hidden" name="action" value="Approved">
+                            <button type="submit" class="btn btn-sm btn-success me-1" title="Approve"><i class="fa-solid fa-check"></i></button>
+                        </form>
+                        <form method="POST" style="display:inline;">
+                            <input type="hidden" name="request_id" value="{{ req.id }}">
+                            <input type="hidden" name="action" value="Rejected">
+                            <button type="submit" class="btn btn-sm btn-danger" title="Reject"><i class="fa-solid fa-xmark"></i></button>
+                        </form>
+                        {% else %}
+                        <span class="text-muted small">Resolved</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% else %}
+                <tr><td colspan="7" class="text-center text-muted py-4">No leave applications pending.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

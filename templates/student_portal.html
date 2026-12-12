@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row g-4">
+    <!-- Student Profile & Overview Card -->
+    <div class="col-lg-4">
+        <div class="card border-0 shadow-sm p-4 text-center mb-4">
+            <div class="mb-3">
+                <i class="fa-solid fa-user-graduate fa-4x text-primary"></i>
+            </div>
+            <h4 class="fw-bold mb-1">{{ student.name }}</h4>
+            <p class="text-muted mb-2">Roll No: <strong>{{ student.roll_no }}</strong></p>
+            <span class="badge bg-secondary mb-3">{{ student.branch }}</span>
+            <hr>
+            <div class="row text-center g-2">
+                <div class="col-6">
+                    <div class="p-3 bg-light rounded">
+                        <small class="text-muted d-block">Total Classes</small>
+                        <span class="fs-5 fw-bold text-dark">{{ total_classes }}</span>
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="p-3 bg-light rounded">
+                        <small class="text-muted d-block">Attended</small>
+                        <span class="fs-5 fw-bold text-success">{{ present_classes }}</span>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-3 p-3 rounded bg-{{ 'success' if overall_percentage >= 75 else 'danger' }} text-white">
+                <small>Overall Attendance</small>
+                <h3 class="fw-bold mb-0">{{ overall_percentage }}%</h3>
+            </div>
+        </div>
+
+        <!-- Campus Notice Board Widget -->
+        <div class="card border-0 shadow-sm p-4">
+            <h5 class="fw-bold mb-3"><i class="fa-solid fa-bullhorn text-primary me-2"></i>Campus Notice Board</h5>
+            {% for notice in notices %}
+            <div class="alert alert-light border-start border-primary border-4 mb-3 shadow-sm">
+                <h6 class="fw-bold text-dark mb-1">{{ notice.title }} <small class="text-muted fw-normal float-end" style="font-size: 0.75rem;">{{ notice.date }}</small></h6>
+                <p class="mb-2 text-muted small">{{ notice.content }}</p>
+                {% if notice.file_path %}
+                <a href="{{ url_for('static', filename='uploads/' + notice.file_path) }}" target="_blank" class="btn btn-sm btn-outline-primary">
+                    <i class="fa-solid fa-paperclip me-1"></i> View Attachment
+                </a>
+                {% endif %}
+            </div>
+            {% else %}
+            <p class="text-muted small mb-0">No active circulars right now.</p>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Subject-Wise Breakdown & Interactive Calendar Grid -->
+    <div class="col-lg-8">
+        <!-- Eligibility Predictor -->
+        <div class="card border-0 shadow-sm p-4 mb-4">
+            <h4 class="fw-bold mb-3"><i class="fa-solid fa-calculator text-primary me-2"></i>Subject-Wise Eligibility Predictor</h4>
+            <p class="text-muted small">Target minimum criteria: <strong>75% attendance</strong> per subject.</p>
+            
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead class="table-dark">
+                        <tr><th>Subject</th><th>Attended</th><th>Percentage</th><th>Predictor & Margin</th></tr>
+                    </thead>
+                    <tbody>
+                        {% for sub in subject_stats %}
+                        <tr>
+                            <td class="fw-semibold">{{ sub.name }}<br><small class="text-muted">{{ sub.code }}</small></td>
+                            <td>{{ sub.present }}/{{ sub.total }}</td>
+                            <td><strong>{{ sub.percentage }}%</strong></td>
+                            <td>
+                                <span class="badge bg-{{ sub.pred_badge }} text-wrap p-2" style="font-size: 0.8rem; text-align: left;">
+                                    {{ sub.prediction }}
+                                </span>
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr><td colspan="4" class="text-center text-muted py-4">No subject statistics available.</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Interactive Monthly Calendar Grid View -->
+        <div class="card border-0 shadow-sm p-4 mb-4">
+            <h4 class="fw-bold mb-3"><i class="fa-solid fa-calendar-days text-warning me-2"></i>Monthly Attendance Calendar</h4>
+            <div id="calendar" style="min-height: 400px;"></div>
+        </div>
+    </div>
+</div>
+
+<!-- FullCalendar Initialization Script -->
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        var calendarEl = document.getElementById('calendar');
+        var calendar = new FullCalendar.Calendar(calendarEl, {
+            initialView: 'dayGridMonth',
+            headerToolbar: {
+                left: 'prev,next today',
+                center: 'title',
+                right: 'dayGridMonth,timeGridWeek'
+            },
+            events: '/api/student-events'
+        });
+        calendar.render();
+    });
+</script>
+{% endblock %}

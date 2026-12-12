@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row g-4">
+    <!-- Add Student Form Card & Bulk Import -->
+    <div class="col-lg-4">
+        <div class="card border-0 shadow-sm p-4 mb-4">
+            <h4 class="mb-3 fw-bold"><i class="fa-solid fa-user-plus me-2 text-primary"></i>Add Student</h4>
+            <form method="POST">
+                <div class="mb-3">
+                    <label class="form-label">Roll Number</label>
+                    <input type="text" class="form-control" name="roll_no" placeholder="e.g. 250056" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Full Name</label>
+                    <input type="text" class="form-control" name="name" placeholder="e.g. Rahul Sharma" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Branch</label>
+                    <input type="text" class="form-control" name="branch" placeholder="e.g. CSE" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Email Address</label>
+                    <input type="email" class="form-control" name="email" placeholder="e.g. student@college.edu" required>
+                </div>
+                <button type="submit" class="btn btn-primary w-100"><i class="fa-solid fa-plus me-1"></i> Add Student</button>
+            </form>
+        </div>
+
+        <div class="card border-0 shadow-sm p-4">
+            <h4 class="mb-3 fw-bold"><i class="fa-solid fa-file-arrow-up me-2 text-success"></i>Bulk Import (CSV)</h4>
+            <form action="{{ url_for('import_students') }}" method="POST" enctype="multipart/form-data">
+                <div class="mb-3">
+                    <input type="file" class="form-control" name="file" accept=".csv" required>
+                </div>
+                <button class="btn btn-success w-100" type="submit"><i class="fa-solid fa-upload me-1"></i> Upload & Import</button>
+                <div class="form-text mt-2 small">Format: Roll, Name, Branch, Email</div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Student Directory Table -->
+    <div class="col-lg-8">
+        <div class="card border-0 shadow-sm p-4">
+            <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+                <h4 class="fw-bold mb-0"><i class="fa-solid fa-address-book me-2 text-primary"></i>Student Directory</h4>
+                
+                <form method="GET" action="{{ url_for('manage_students') }}" class="d-flex gap-2">
+                    <input type="text" class="form-control form-control-sm" name="search" placeholder="Search name/roll..." value="{{ search_query }}">
+                    <button type="submit" class="btn btn-outline-primary btn-sm"><i class="fa-solid fa-search"></i></button>
+                    {% if search_query %}
+                    <a href="{{ url_for('manage_students') }}" class="btn btn-outline-secondary btn-sm">Reset</a>
+                    {% endif %}
+                </form>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead class="table-dark">
+                        <tr><th>Roll No</th><th>Name</th><th>Branch</th><th>Email</th><th>Actions</th></tr>
+                    </thead>
+                    <tbody>
+                        {% for s in students %}
+                        <tr>
+                            <td class="fw-semibold">{{ s.roll_no }}</td>
+                            <td>{{ s.name }}</td>
+                            <td><span class="badge bg-secondary">{{ s.branch }}</span></td>
+                            <td><small class="text-muted">{{ s.email or 'N/A' }}</small></td>
+                            <td>
+                                <a href="{{ url_for('student_report', student_id=s.id) }}" class="btn btn-sm btn-info text-white me-1" title="View Report"><i class="fa-solid fa-eye"></i></a>
+                                <a href="{{ url_for('edit_student', student_id=s.id) }}" class="btn btn-sm btn-outline-primary me-1" title="Edit Student"><i class="fa-solid fa-pen"></i></a>
+                                <form action="{{ url_for('delete_student', student_id=s.id) }}" method="POST" style="display:inline;" onsubmit="return confirm('Delete this student and their records?');">
+                                    <button type="submit" class="btn btn-sm btn-outline-danger" title="Delete Student"><i class="fa-solid fa-trash"></i></button>
+                                </form>
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr><td colspan="5" class="text-center text-muted py-4">No students found.</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

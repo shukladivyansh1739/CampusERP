@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center mt-4">
+    <div class="col-md-5">
+        <div class="card border-0 shadow-sm p-4">
+            <h3 class="fw-bold text-center mb-3"><i class="fa-solid fa-lock text-primary me-2"></i>Admin Login</h3>
+            <form method="POST">
+                <div class="mb-3">
+                    <label class="form-label">Username</label>
+                    <input type="text" class="form-control" name="username" placeholder="admin" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Password</label>
+                    <input type="password" class="form-control" name="password" placeholder="admin123" required>
+                </div>
+                <button type="submit" class="btn btn-primary w-100"><i class="fa-solid fa-right-to-bracket me-1"></i> Admin Login</button>
+            </form>
+            <hr class="my-4">
+            <div class="text-center">
+                <p class="text-muted mb-2">Are you a student?</p>
+                <a href="{{ url_for('student_login') }}" class="btn btn-outline-secondary w-100"><i class="fa-solid fa-user-graduate me-1"></i> Student Portal Login</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

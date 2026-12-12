@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row g-4">
+    <div class="col-md-5">
+        <div class="card border-0 shadow-sm p-4">
+            <h4 class="fw-bold mb-3"><i class="fa-solid fa-calendar-plus text-primary me-2"></i>Apply for Leave</h4>
+            <form method="POST">
+                <div class="mb-3">
+                    <label class="form-label">Start Date</label>
+                    <input type="date" class="form-control" name="start_date" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">End Date</label>
+                    <input type="date" class="form-control" name="end_date" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Reason for Leave</label>
+                    <textarea class="form-control" name="reason" rows="3" placeholder="e.g. Medical emergency" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary w-100">Submit Application</button>
+            </form>
+        </div>
+    </div>
+    
+    <div class="col-md-7">
+        <div class="card border-0 shadow-sm p-4">
+            <h4 class="fw-bold mb-3">My Leave Requests History</h4>
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead class="table-light">
+                        <tr><th>Dates</th><th>Reason</th><th>Status</th></tr>
+                    </thead>
+                    <tbody>
+                        {% for leave in my_leaves %}
+                        <tr>
+                            <td>{{ leave.start_date }} to {{ leave.end_date }}</td>
+                            <td>{{ leave.reason }}</td>
+                            <td>
+                                <span class="badge bg-{{ 'success' if leave.status == 'Approved' else ('danger' if leave.status == 'Rejected' else 'warning text-dark') }}">
+                                    {{ leave.status }}
+                                </span>
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr><td colspan="3" class="text-center text-muted py-3">No leave requests submitted.</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
